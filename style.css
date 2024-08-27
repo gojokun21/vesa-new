@@ -1542,11 +1542,6 @@ a:hover {
     margin: 50px;
 }
 
-/*@media (max-width: 1096px) {*/
-/*    .grid-contact {*/
-/*        display: grid;*/
-/*}*/
-
 @media (max-width: 734px) {
     .form-section {
         margin-bottom: 50px;
