@@ -771,7 +771,7 @@ a:hover {
     padding: 1em .75em;
     height: calc(3.2em + calc(var(--bs-border-width) * 2));
     min-height: calc(3.2em + calc(var(--bs-border-width) * 2));
-    color: var(--c_white) !important;
+
     background: transparent !important;
     border-radius: 0px;
     border: none;
@@ -1160,7 +1160,7 @@ a:hover {
 }
 
 
-@media (max-width: 1400px) {
+@media (max-width: 672px) {
     .vertical-line-container {
         display: flex;
         flex-direction: column;
@@ -1191,6 +1191,12 @@ a:hover {
     .single-image-about {
         max-width: 1200px !important;
         width: 100% !important;
+    }
+}
+
+@media (max-width: 956px) {
+    .vertical-line-container::before {
+        display: none;
     }
 }
 
@@ -1458,7 +1464,7 @@ a:hover {
     background-color: transparent;
     border: none;
     border-bottom: 2px solid #fff;
-    color: #fff !important;
+
     margin-bottom: 20px;
 }
 
@@ -1505,7 +1511,7 @@ a:hover {
     /*width: 450px;*/
     border-bottom: 1px solid #000 !important;
     border-radius: 0 !important;
-    color: rgba(0, 0, 0, 0.7) !important;
+
     background-color: transparent !important;
     padding-left: 0 !important;
     box-shadow: none !important;
