@@ -26,7 +26,7 @@ get_header();
 <section class="message">
 <div class="message-section">
     <h2 class="sec_title text-center fw-normal">How To <span class="c_primary">Reach Us</span></h2>
-    <p>At Service Car, we offer multiple channels for you to connect with our dedicated team. Choose the option that best suits your preference and convenience.</p>
+    <p class="fs_28 c_secondary mb_40">At Service Car, we offer multiple channels for you to connect with our dedicated team. Choose the option that best suits your preference and convenience.</p>
 </div>
 </section>
 
@@ -107,18 +107,14 @@ get_header();
 </section>
 
 <section>
-        <div class="row g-0">
-
+        <div class="row contact-form">
             <!-- Do You Have Some Questions -->
-            <div class="col-md-4 d-flex align-items-center justify-content-center mt-3 mb-3">
-                <div class="p-5 dosq">
+            <div class="col-md-4 form-section">
                     <h3 class="fs_36 fw-normal mb_30 text-dark">Do you have some questions?</h3>
                     <p class="text-dark letter-text">We take great pride in everything that we do, control over products allows us to ensure our customers receive the best quality service.</p>
-                </div>
             </div>
-
             <!-- Book an Appointment Form Section -->
-            <div id="custom-form-container" class="col-md-4 d-flex align-items-center justify-content-center mt-3 mb-3">
+            <div id="custom-form-container" class="col-md-4 form-section">
                 <div>
                     <form action="#" autocomplete="off">
                         <div class="form_box">
@@ -154,11 +150,8 @@ get_header();
                     </form>
                 </div>
             </div>
-
-
-
             <!-- Working Hours Section -->
-            <div class="col-md-4 d-flex align-items-center justify-content-center mt-3 mb-3">
+            <div class="col-md-4 form-section">
                 <div>
                     <h3 class="fs_36 fw-normal mb_60 text-dark">Working Hours</h3>
                     <table class="table table-borderless table_schedule mb_40">

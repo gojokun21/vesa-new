@@ -897,13 +897,14 @@ a:hover {
 
 /* .. start Map section .. */
 .map_sec {
-
+    filter: grayscale(100%) !important;
 }
 
 .map {
     width: 100%;
     height: 31.25rem;
     display: block;
+    filter: grayscale(100%) !important;
 }
 
 /* .. end Map section .. */
@@ -1011,6 +1012,12 @@ a:hover {
     margin-bottom: 10px;
 }
 
+@media only screen and (max-width: 600px) {
+    .image-text h1 {
+        font-size: 36px;
+    }
+}
+
 .image-text span {
     color: #E91315;
 }
@@ -1021,6 +1028,12 @@ a:hover {
     margin: 0;
 }
 
+@media only screen and (max-width: 377px) {
+    .image-text p {
+        font-size: 10px;
+    }
+}
+
 .message-section {
     text-align: center;
     padding: 40px 20px;
@@ -1029,7 +1042,7 @@ a:hover {
 .message-section h2 {
     font-family: 'Poppins', sans-serif;
     font-size: 36px;
-    font-weight: 600;
+    font-weight: 400;
     color: #000;
     margin-bottom: 20px;
 }
@@ -1037,10 +1050,16 @@ a:hover {
 .message-section p {
     font-family: 'Poppins', sans-serif;
     font-size: 18px;
-    font-weight: 400;
+    font-weight: 300;
     color: #333;
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
+}
+
+@media only screen and (max-width: 1200px) {
+    .message-section p {
+        font-size: 18px;
+    }
 }
 
 .single-image {
@@ -1085,10 +1104,12 @@ a:hover {
     border: none;
 }
 
+
 .text-about {
     display: flex;
     position: relative;
     justify-content: center;
+    margin-bottom: 40px;
 }
 
 .text-about::before {
@@ -1103,6 +1124,7 @@ a:hover {
     margin: 0;
 }
 
+
 .vertical-line-container {
     position: relative;
 }
@@ -1113,10 +1135,10 @@ a:hover {
     top: 0;
     bottom: 0;
     left: 50%;
-    transform: translateX(50%); /* Ajustează poziționarea liniei între coloane */
-    border-left: 1px solid black; /* Linia verticală */
+    transform: translateX(50%);
+    border-left: 1px solid black;
     height: 450px;
-    z-index: 1; /* Asigură că linia este deasupra coloanelor */
+    z-index: 1;
 }
 
 .about-info {
@@ -1124,7 +1146,9 @@ a:hover {
     font-size: 18px;
     z-index: 2;
     margin-right: 100px;
+    margin-bottom: 20px;
 }
+
 
 .single-image-about {
     max-width: 89%;
@@ -1132,6 +1156,53 @@ a:hover {
     border-radius: 20px;
     z-index: 2;
     margin-left: 109px;
+    margin-bottom: 20px;
+}
+
+
+@media (max-width: 1400px) {
+    .vertical-line-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .vertical-line-container::before {
+        display: none;
+    }
+
+    .text-about {
+        margin-bottom: 20px;
+    }
+
+    .about-info,
+    .single-image-about {
+        max-width: 100%;
+        margin: 0 auto;
+        margin-bottom: 20px;
+    }
+
+    .about-info {
+        max-width: 1200px !important;
+        text-align: center;
+    }
+
+    .single-image-about {
+        max-width: 1200px !important;
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-info {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .single-image-about {
+        max-width: 100%;
+    }
 }
 
 .text-statistics {
@@ -1142,15 +1213,34 @@ a:hover {
 }
 
 .description-statistics {
-    display: flex;
-    justify-content: center;
     text-align: center;
-    font-size: 24px;
-    font-family: 'Poppins', sans-serif;
-    padding-left: 300px;
-    padding-right: 300px;
+    font-size: 24px !important;
     color: rgba(0, 0, 0, 0.7);
+    margin-bottom: 40px;
+    max-width: 1200px;
+    line-height: 1.6;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
 }
+
+@media (max-width: 1200px) {
+    .description-statistics {
+        max-width: 600px;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .description-statistics {
+        max-width: 90%;
+        font-size: 14px;
+        line-height: 2;
+    }
+}
+
 
 .data-statistics {
     display: flex;
@@ -1191,6 +1281,20 @@ a:hover {
     color: rgba(0, 0, 0, 0.7);
 }
 
+@media (max-width: 1010px) {
+    .description-experts > p {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 800px) {
+    .description-experts > p {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+}
+
 .card-expert {
     width: 418px;
     height: 523px;
@@ -1198,6 +1302,18 @@ a:hover {
     border: none;
     border-radius: 0;
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+@media (max-width: 1405px) {
+    .card-expert {
+        width: 418px;
+        height: 320px;
+        background-color: #D9D9D9;
+        border: none;
+        border-radius: 0;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        margin-bottom: 20px;
+    }
 }
 
 .card-expert:hover {
@@ -1213,12 +1329,46 @@ a:hover {
     border-radius: 0;
 }
 
+@media (max-width: 1405px) {
+    .card-expert img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-bottom: 2px solid #ddd;
+        border-radius: 0;
+    }
+}
+
 .card-text-expert {
     font-size: 20px;
     font-weight: normal;
     color: #000000;
     margin-top: 15px;
 }
+
+
+@media (max-width: 1200px) {
+    .data-statistics .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .data-statistics .col-md-3 {
+        flex: 1 1 45%;
+        max-width: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .data-statistics .col-md-3 {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
 
 .pagination {
     gap: 4px;
@@ -1308,7 +1458,7 @@ a:hover {
     background-color: transparent;
     border: none;
     border-bottom: 2px solid #fff;
-    color: #fff;
+    color: #fff !important;
     margin-bottom: 20px;
 }
 
@@ -1345,9 +1495,6 @@ a:hover {
     height: 699px;
 }
 
-/* == CONTACT_US == questions + book an appointment + working hours START */
-
-
 .custom-input::placeholder {
     color: #000 !important;
     opacity: 1 !important;
@@ -1355,7 +1502,7 @@ a:hover {
 
 .custom-input {
     border: none !important;
-    width: 450px;
+    /*width: 450px;*/
     border-bottom: 1px solid #000 !important;
     border-radius: 0 !important;
     color: rgba(0, 0, 0, 0.7) !important;
@@ -1364,15 +1511,22 @@ a:hover {
     box-shadow: none !important;
 }
 
+/*@media (max-width: 1106px) {*/
+/*    .custom-input {*/
+/*        width: 300px;*/
+/*    }*/
+/*}*/
+
 .custom-input:focus, .custom-input:active {
     outline: none !important;
     border-bottom: 1px solid #000 !important;
     color: rgba(0, 0, 0, 0.7) !important;
 }
 
-.dosq {
-    margin-bottom: 370px !important;
-
+@media (max-width: 1200px) {
+    .dosq {
+        margin: 0px !important;
+    }
 }
 
 .letter-text {
@@ -1384,8 +1538,18 @@ a:hover {
     margin: 15px;
 }
 
-/* == CONTACT_US == questions + book an appointment + working hours end */
+.contact-form {
+    margin: 50px;
+}
 
+/*@media (max-width: 1096px) {*/
+/*    .grid-contact {*/
+/*        display: grid;*/
+/*}*/
 
-/* .. end Footer section .. */
-/* =================== end home page =================== */
+@media (max-width: 734px) {
+    .form-section {
+        margin-bottom: 50px;
+    }
+}
+

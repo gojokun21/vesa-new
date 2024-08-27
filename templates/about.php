@@ -76,8 +76,8 @@ get_header();
             <div class="row">
                 <?php if (have_rows('statistics')): ?>
                     <?php while (have_rows('statistics')): the_row(); ?>
-                        <div class="col-md-3">
-                            <div class="about-data">
+                        <div class="col-md-3 col-sm-6 col-12 mb-4">
+                            <div class="about-data text-center">
                                 <div class="number-statistics"><?php the_sub_field('number_info'); ?></div>
                                 <div class="text-about-statistic"><?php the_sub_field('text_info'); ?></div>
                             </div>
@@ -86,14 +86,16 @@ get_header();
                 <?php endif; ?>
             </div>
         </div>
+    </div>
 </section>
+
 
 <section class="experts">
     <div class="container container_xxl margin-100">
-        <div class="text-statistics">
+        <div class="text-statistics text-center">
             <h2 class="fs_36 fw-normal mb_60">Meet your Experts</h2>
         </div>
-        <div class="description-experts">
+        <div class="description-experts mb-4">
             <p>All members of the Service Car team are highly qualified professionals who love their work and are able
                 to work with people.
             </p>
@@ -101,7 +103,7 @@ get_header();
         <div class="row margin-40">
             <?php if (have_rows('staff')): ?>
                 <?php while (have_rows('staff')): the_row(); ?>
-                    <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3 mb-4 d-flex justify-content-center">
                         <div class="card-expert text-center">
                             <img src="<?php the_sub_field('member_image'); ?>"
                                  class="card-img-top" alt="<?php the_sub_field('name_member'); ?>">
@@ -113,7 +115,15 @@ get_header();
                 <?php endwhile; ?>
             <?php endif; ?>
         </div>
+    </div>
 </section>
+
+
+
+
+
+
+
 
 <?php get_template_part('template-parts/contact'); ?>
 
