@@ -1502,7 +1502,6 @@ a:hover {
 
 .custom-input {
     border: none !important;
-    /*width: 450px;*/
     border-bottom: 1px solid #000 !important;
     border-radius: 0 !important;
     color: rgba(0, 0, 0, 0.7) !important;
@@ -1510,12 +1509,6 @@ a:hover {
     padding-left: 0 !important;
     box-shadow: none !important;
 }
-
-/*@media (max-width: 1106px) {*/
-/*    .custom-input {*/
-/*        width: 300px;*/
-/*    }*/
-/*}*/
 
 .custom-input:focus, .custom-input:active {
     outline: none !important;
@@ -1542,10 +1535,33 @@ a:hover {
     margin: 50px;
 }
 
-/*@media (max-width: 1096px) {*/
-/*    .grid-contact {*/
-/*        display: grid;*/
-/*}*/
+@media (min-width: 734px) and (max-width: 1034px) {
+    .contact-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 20px;
+    }
+
+    .form-section {
+        float: none;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .form-section:nth-child(1) {
+        grid-row: 1;
+    }
+
+    .form-section:nth-child(2) {
+        grid-row: 2;
+    }
+
+    .form-section:nth-child(3) {
+        grid-row: 3;
+    }
+}
+
 
 @media (max-width: 734px) {
     .form-section {
