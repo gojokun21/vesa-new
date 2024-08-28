@@ -12,20 +12,18 @@
 
     <div class="container container_xxl margin-100">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-lg-6 col-md-12 order-md-1 order-2">
                 <div class="title-service text-center">
                     <h1><?php the_title(); ?></h1>
                 </div>
                 <div class="service-content">
-                    <?php
-                    the_content();
-                    ?>
+                    <?php the_content(); ?>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-lg-6 col-md-12 order-md-2 order-1 text-center">
                 <?php
-                if ( has_post_thumbnail() ) {
-                    the_post_thumbnail( 'large', array( 'class' => 'single-image' ) );
+                if (has_post_thumbnail()) {
+                    the_post_thumbnail('large', array('class' => 'single-image img-fluid'));
                 }
                 ?>
             </div>

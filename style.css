@@ -771,7 +771,7 @@ a:hover {
     padding: 1em .75em;
     height: calc(3.2em + calc(var(--bs-border-width) * 2));
     min-height: calc(3.2em + calc(var(--bs-border-width) * 2));
-
+    color: rgba(255, 255, 255, 0.7);
     background: transparent !important;
     border-radius: 0px;
     border: none;
@@ -1064,11 +1064,24 @@ a:hover {
 
 .single-image {
     width: 800px;
-    height: 596px;
+    height: 100%;
     border-radius: 20px;
     margin-left: 100px;
     object-fit: cover;
     z-index: 2;
+}
+
+@media (max-width: 1400px) {
+    .single-image {
+        margin: 0;
+        height: 100%;
+    }
+}
+
+@media (max-width: 764px) {
+    .title-service {
+        margin-top: 20px;
+    }
 }
 
 .title-service {
@@ -1159,6 +1172,12 @@ a:hover {
     margin-bottom: 20px;
 }
 
+@media (max-width: 754px) {
+    .single-image-about {
+        margin: 0;
+    }
+}
+
 
 @media (max-width: 672px) {
     .vertical-line-container {
@@ -1200,14 +1219,26 @@ a:hover {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1395px) {
+    .vertical-line-container::before {
+        display: none;
+    }
+}
+
+@media (max-width: 1313px) {
     .about-info {
         font-size: 16px;
         line-height: 1.6;
+        margin: 0;
     }
 
     .single-image-about {
         max-width: 100%;
+        margin: 0;
+    }
+
+    .vertical-line-container::before {
+        display: none;
     }
 }
 
@@ -1232,17 +1263,16 @@ a:hover {
 
 @media (max-width: 1200px) {
     .description-statistics {
-        max-width: 600px;
-        font-size: 16px;
+        max-width: 800px;
+        font-size: 18px !important;
         line-height: 1.8;
     }
 }
 
-
 @media (max-width: 768px) {
     .description-statistics {
         max-width: 90%;
-        font-size: 14px;
+        font-size: 16px !important;
         line-height: 2;
     }
 }
@@ -1276,6 +1306,25 @@ a:hover {
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+}
+
+@media (max-width: 1252px) {
+    .about-data {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 10px;
+        padding: 20px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .number-statistics {
+        font-size: 50px;
+    }
+
+    .text-about-statistic {
+        font-size: 18px;
+    }
 }
 
 .description-experts {
@@ -1464,7 +1513,6 @@ a:hover {
     background-color: transparent;
     border: none;
     border-bottom: 2px solid #fff;
-
     margin-bottom: 20px;
 }
 
@@ -1487,7 +1535,7 @@ a:hover {
 
 .map-container {
     height: 100%;
-    filter: grayscale(100%); /* asta face harta neagra*/
+    filter: grayscale(100%);
 }
 
 .map-container iframe {
@@ -1498,7 +1546,18 @@ a:hover {
 
 .section-half {
     width: 50%;
+    display: grid;
     height: 699px;
+}
+
+@media (max-width: 986px) {
+    .section-half {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        width: 90%;
+        height: 400px;
+        margin-left: 35px;
+    }
 }
 
 .custom-input::placeholder {
@@ -1531,6 +1590,12 @@ a:hover {
 .letter-text {
     letter-spacing: 3px;
     font-size: 18px;
+}
+
+@media (max-width: 419px) {
+    .letter-text {
+        font-size: 14px;
+    }
 }
 
 .svg-class {
@@ -1572,5 +1637,72 @@ a:hover {
     .form-section {
         margin-bottom: 50px;
     }
+}
+
+/* .. start Book a service section .. */
+.form_contact {
+    max-width: 28.125rem;
+}
+
+@media (max-width: 991.98px) {
+    .form_contact {
+        margin-top: 50px;
+        max-width: 100%;
+    }
+
+    .map-container {
+        height: 100%;
+        margin-top: 100px;
+        height: 290px;
+        filter: grayscale(100%);
+    }
+}
+
+.form_contact .form-floating {
+    font-size: var(--fs_24);
+}
+
+.form_contact .form-control {
+    font-size: 1em;
+    padding: 1em .75em;
+    height: calc(3.2em + calc(var(--bs-border-width) * 2));
+    min-height: calc(3.2em + calc(var(--bs-border-width) * 2));
+
+    background: transparent !important;
+    border-radius: 0px;
+    color: rgba(255, 255, 255, 0.73);
+    border: none;
+    border-bottom: 1px solid var(--c_white);
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+.form_contact .form-floating label {
+    color: var(--c_whiteLt) !important;
+}
+
+.form_contact .form-floating label::after {
+    content: none !important;
+}
+
+.form_contact .form-floating > .form-control:not(:-moz-placeholder-shown) ~ label {
+    font-size: 0.9em;
+    transform: scale(.85) translateY(-.9em) translateX(.15em);
+}
+
+.form_contact .form-floating > .form-control:not(:-ms-input-placeholder) ~ label {
+    font-size: 0.9em;
+    -ms-transform: scale(.85) translateY(-.9em) translateX(.15em);
+    transform: scale(.85) translateY(-.9em) translateX(.15em);
+}
+
+.form_contact .form-floating > .form-control-plaintext ~ label,
+.form_contact .form-floating > .form-control:focus ~ label,
+.form_contact .form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form_contact .form-floating > .form-select ~ label {
+    font-size: 0.9em;
+    -webkit-transform: scale(.85) translateY(-.9em) translateX(.15em);
+    -ms-transform: scale(.85) translateY(-.9em) translateX(.15em);
+    transform: scale(.85) translateY(-.9em) translateX(.15em);
 }
 

@@ -1,8 +1,8 @@
-<section class="d-flex bg_dark text-white" id="book_an_appointment" style="height: 699px;">
-    <div class="section-half d-flex align-items-center justify-content-center">
+<section class="d-lg-flex flex-column-reverse flex-lg-row bg_dark text-white" id="book_an_appointment" style="height: auto;">
+    <div class="section-half align-items-center justify-content-center">
         <div>
             <form action="#" autocomplete="off">
-                <div class="form_box">
+                <div class="form_contact">
                     <h3 class="fs_36 fw-normal mb_60">Book an appointment</h3>
                     <div class="mb-3">
                         <div class="form-floating">

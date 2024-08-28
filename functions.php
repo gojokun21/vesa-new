@@ -219,3 +219,14 @@ function custom_post_type_services() {
 }
 add_action( 'init', 'custom_post_type_services', 0 );
 
+if( function_exists('acf_add_options_page') ) {
+
+    acf_add_options_page(array(
+        'page_title'    => 'Reviews Settings',
+        'menu_title'    => 'Reviews Settings',
+        'menu_slug'     => 'theme-review-settings',
+        'capability'    => 'edit_posts',
+        'redirect'      => false
+    ));
+
+}
