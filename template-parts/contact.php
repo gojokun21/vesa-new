@@ -1,9 +1,14 @@
-<section class="d-lg-flex flex-column-reverse flex-lg-row bg_dark text-white" id="book_an_appointment" style="height: auto;">
+<section class="d-lg-flex flex-column-reverse flex-lg-row bg_dark text-white" id="book_an_appointment"
+         style="height: auto;">
     <div class="section-half align-items-center justify-content-center">
         <div>
             <form action="#" autocomplete="off">
                 <div class="form_contact">
-                    <h3 class="fs_36 fw-normal mb_60">Book an appointment</h3>
+                    <?php if (have_rows('title_section', 'options')): ?>
+                        <?php while (have_rows('title_section', 'options')): the_row(); ?>
+                            <h3 class="fs_36 fw-semibold mb_60"><?php the_sub_field('title'); ?></h3>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
                     <div class="mb-3">
                         <div class="form-floating">
                             <input type="text" class="form-control" id="username" placeholder="Username">
@@ -24,14 +29,33 @@
                     </div>
                     <div class="mb_60">
                         <div class="form-floating">
-                            <textarea class="form-control" id="description" placeholder="How can we help you?" rows="3"></textarea>
+                            <textarea class="form-control" id="description" placeholder="How can we help you?"
+                                      rows="3"></textarea>
                             <label for="description">How can we help you?</label>
                         </div>
                     </div>
                     <div>
-                        <button class="btn btn_md btn-light w-100" type="button">Book an appointment now!</button>
+                        <?php if (have_rows('button_contact', 'options')): ?>
+                            <?php while (have_rows('button_contact', 'options')): the_row(); ?>
+                                <button class="btn btn_md btn-light fw-normal w-100" type="submit"><?php the_sub_field('name_button'); ?>
+                                </button>
+                            <?php endwhile; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
+                <div style="display: none;">
+                    <?php echo do_shortcode('[contact-form-7 id="123" title="Appointment Form"]'); ?>
+                </div>
+                <script>
+                    document.getElementById('custom-submit').addEventListener('click', function () {
+                        document.getElementById('cf7-name').value = document.getElementById('username').value;
+                        document.getElementById('cf7-phone').value = document.getElementById('phone').value;
+                        document.getElementById('cf7-email').value = document.getElementById('email').value;
+                        document.getElementById('cf7-message').value = document.getElementById('description').value;
+
+                        document.querySelector('.wpcf7-form input[type="submit"]').click();
+                    });
+                </script>
             </form>
         </div>
     </div>
@@ -39,7 +63,11 @@
     <!-- harta  -->
     <div class="section-half">
         <div class="map-container">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0193013628396!2d-122.42177808468194!3d37.77492977975952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085816c06a65b8d%3A0xa7b7a2fdbf6c4ebd!2sCalifornia%2C%20USA!5e0!3m2!1sen!2s!4v1605291061217!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <?php if (have_rows('map', 'options')): ?>
+                <?php while (have_rows('map', 'options')): the_row(); ?>
+                    <?php the_sub_field('link_map'); ?>
+                <?php endwhile; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>

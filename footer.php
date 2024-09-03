@@ -1,111 +1,134 @@
-<footer>
-  <footer class="footer">
-         <div class="container">
-             <div class="footer_top">
-                 <div class="row g_40">
-                     <div class="col-lg-6">
-                         <h3 class="footer_boxTitle">Services</h3>
-                         <div class="row">
-                             <div class="col-sm-6">
-                                 <ul class="footer_nav">
-                                     <li><a href="#">AC Repair</a></li>
-                                     <li><a href="#">Brake Repair</a></li>
-                                     <li><a href="#">Check Engine Light</a></li>
-                                     <li><a href="#">Diagnostic Inspection</a></li>
-                                     <li><a href="#">Engine Repair</a></li>
-                                     <li><a href="#">Oil Change</a></li>
-                                     <li><a href="#">Cooling System</a></li>
-                                     <li><a href="#">Scheduled Maintenance</a></li>
-                                     <li><a href="#">Pre Purchase Inspection</a></li>
-                                 </ul>
-                             </div>
-                             <div class="col-sm-6">
-                                 <ul class="footer_nav">
-                                     <li><a href="#">Suspension Service</a></li>
-                                     <li><a href="#">Electrical Repair</a></li>
-                                     <li><a href="#">Insurance Estimates</a></li>
-                                     <li><a href="#">Computer Diagnostic</a></li>
-                                     <li><a href="#">Tune Ups</a></li>
-                                     <li><a href="#">Transmission Service</a></li>
-                                     <li><a href="#">ADAS Calibration</a></li>
-                                     <li><a href="#">ECM/BCM/TCM Programming</a></li>
-                                     <li><a href="#">Key Programming</a></li>
-                                 </ul>
-                             </div>
-                         </div>
-                     </div>
-                     <div class="col-sm-6 col-lg-3">
-                         <h3 class="footer_boxTitle">Company</h3>
-                         <ul class="footer_nav">
-                             <li><a href="index.html">Home</a></li>
-                             <li><a href="services.html">Services</a></li>
-                             <li><a href="about_us.html">About Us</a></li>
-                             <li><a href="reviews.html">Reviews</a></li>
-                             <li><a href="blog.html">Blog</a></li>
-                             <li><a href="locations.html">Locations</a></li>
-                             <li><a href="contact.html">Contact Us</a></li>
-                             <li><a href="privacy_policy.html">Privacy Policy</a></li>
-                         </ul>
-                     </div>
-                     <div class="col-sm-6 col-lg-3">
-                         <h3 class="footer_boxTitle">Contact Us</h3>
-                         <ul class="info_list info_list2">
-                             <li>
-                                 <div class="info_icon">
-                                     <i class="fa-solid fa-phone"></i>
-                                 </div>
-                                 <div>
-                                     <div class="info_desc">
-                                         <a href="tel:(***)***-******" target="_blank">(***)***-******</a>
-                                     </div>
-                                 </div>
-                             </li>
-                             <li>
-                                 <div class="info_icon">
-                                     <i class="fa-solid fa-envelope"></i>
-                                 </div>
-                                 <div>
-                                     <div class="info_desc">
-                                         <a href="mailto:logo@carservices.com" target="_blank">logo@carservices.com</a>
-                                     </div>
-                                 </div>
-                             </li>
-                             <li>
-                                 <div class="info_icon">
-                                     <i class="fa-solid fa-location-dot"></i>
-                                 </div>
-                                 <div>
-                                     <div class="info_desc">
-                                         <a href="http://maps.google.com/?q=California, USA" target="_blank">California, USA</a>
-                                     </div>
-                                 </div>
-                             </li>
-                         </ul>
+<footer class="footer">
+    <div class="container">
+        <div class="footer_top">
+            <div class="row g_40">
+                <div class="col-lg-6">
+                    <?php if (have_rows('services_footer', 'option')): ?>
+                        <?php while (have_rows('services_footer', 'option')): the_row(); ?>
+                            <h3 class="footer_boxTitle"><?php the_sub_field('services_title'); ?></h3>
+                            <?php
+                            $items = [];
+                            if (have_rows('list_services', 'option')) {
+                                while (have_rows('list_services', 'option')) {
+                                    the_row();
+                                    $items[] = [
+                                        'link' => get_sub_field('link_service'),
+                                        'name' => get_sub_field('name_service')
+                                    ];
+                                }
+                            }
+                            ?>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <ul class="footer_nav">
+                                        <?php for ($i = 0; $i < ceil(count($items) / 2); $i++): ?>
+                                            <li>
+                                                <a href="<?php echo esc_url($items[$i]['link']); ?>"><?php echo esc_html($items[$i]['name']); ?></a>
+                                            </li>
+                                        <?php endfor; ?>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-6">
+                                    <ul class="footer_nav">
+                                        <?php for ($i = ceil(count($items) / 2); $i < count($items); $i++): ?>
+                                            <li>
+                                                <a href="<?php echo esc_url($items[$i]['link']); ?>"><?php echo esc_html($items[$i]['name']); ?></a>
+                                            </li>
+                                        <?php endfor; ?>
+                                    </ul>
+                                </div>
+                            </div>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <?php if (have_rows('companies_footer', 'options')): ?>
+                        <?php while (have_rows('companies_footer', 'options')): the_row(); ?>
+                            <h3 class="footer_boxTitle"><?php the_sub_field('title_section'); ?></h3>
+                            <?php if (have_rows('list_companies', 'options')): ?>
+                                <ul class="footer_nav">
+                                    <?php while (have_rows('list_companies', 'options')): the_row(); ?>
+                                        <li>
+                                            <a href="<?php the_sub_field('link_company'); ?>"><?php the_sub_field('name_company'); ?></a>
+                                        </li>
+                                    <?php endwhile; ?>
+                                </ul>
+                            <?php endif; ?>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <?php if (have_rows('contact_footer', 'options')): ?>
+                    <?php while (have_rows('contact_footer', 'options')):
+                    the_row(); ?>
+                    <h3 class="footer_boxTitle"><?php the_sub_field('title_contact'); ?></h3>
+                    <?php if (have_rows('phone')): ?>
+                        <ul class="info_list info_list2">
+                            <?php while (have_rows('phone')): the_row(); ?>
+                                <li>
+                                    <div class="info_icon">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <div class="info_desc">
+                                            <a href="<?php the_sub_field('link_phone'); ?>"><?php the_sub_field('number_phone'); ?></a>
+                                        </div>
+                                    </div>
+                                </li>
+                            <?php endwhile; ?>
+                            <?php if (have_rows('email', 'options')): ?>
+                                <?php while (have_rows('email', 'options')): the_row(); ?>
+                                    <li>
+                                        <div class="info_icon">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info_desc">
+                                                <a href="<?php the_sub_field('link_address'); ?>"><?php the_sub_field('email_address'); ?></a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                <?php endwhile; ?>
+                            <?php endif; ?>
+                            <?php if (have_rows('country', 'options')): ?>
+                                <?php while (have_rows('country', 'options')): the_row(); ?>
+                                    <li>
+                                        <div class="info_icon">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <div class="info_desc">
+                                                <a href="<?php the_sub_field('link_country'); ?>"
+                                                   target="_blank"><?php the_sub_field('name_country'); ?></a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                <?php endwhile; ?>
+                            <?php endif; ?>
+                        </ul>
+                    <?php endif; ?>
 
-
-                         <ul class="social_nav fs_24">
-                             <li>
-                                 <a href="#" target="_blank">
-                                     <i class="fa-brands fa-facebook"></i>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="#" target="_blank">
-                                     <i class="fa-brands fa-instagram"></i>
-                                 </a>
-                             </li>
-                         </ul>
-                     </div>
-                 </div>
-             </div>
-             <div class="border-top py-4">
-                 <div class="fs_14 fw-medium text-center"> 2024 CARS SERVICES. All rights reserved.</div>
-             </div>
-         </div>
-     </footer>
+                    <?php if (have_rows('social', 'options')): ?>
+                        <?php while (have_rows('social', 'options')): the_row(); ?>
+                            <ul class="social_nav fs_24">
+                                <li><a href="<?php the_sub_field('facebook_link'); ?>" target="_blank"><i
+                                                class="fa-brands fa-facebook"></i></a></li>
+                                <li><a href="<?php the_sub_field('instagram_link'); ?>" target="_blank"><i
+                                                class="fa-brands fa-instagram"></i></a></li>
+                            </ul>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <div class="border-top py-4">
+            <div class="fs_14 fw-medium text-center"><?php the_sub_field('copyright'); ?></div>
+        </div>
+        <?php endwhile; ?>
+        <?php endif; ?>
+    </div>
 </footer>
 
+<?php wp_footer(); ?>
 </body>
 </html>
-
-<?php wp_footer(); ?>
