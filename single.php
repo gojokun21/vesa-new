@@ -2,48 +2,15 @@
 get_header();
 ?>
 
-<!--<section class="background-image">-->
-<!--    <div class="header-image">-->
-<!--        <img src="https://www.seat.ps/content/dam/public/seat-website/seat-cars/car-maintenance/article-single-image-maintenance/seat-services-and-repair-maintenance.jpg" alt="Our Services" class="img-fluid">-->
-<!--    </div>-->
-<!--    <div class="image-text">-->
-<!--        <h1>--><?php //the_title(); ?><!--</h1>-->
-<!--        <p>Home page - Last News - <span>--><?php //the_title(); ?><!--</span></p>-->
-<!--    </div>-->
-<!--</section>-->
-
-<section class="background-image">
-    <div class="header-image">
-        <?php if (have_rows('reviews', 'option')): ?>
-            <?php while (have_rows('reviews', 'option')): the_row(); ?>
-                <img src="<?php the_sub_field('background_image'); ?>"
-                     alt="Our Services" class="img-fluid">
-            <?php endwhile; ?>
-        <?php endif; ?>
-        <div class="image-text">
-            <h1><?php the_title(); ?></h1>
-            <p>Home page
-                <svg class="svg-class" width="11" height="8" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10.3536 4.35355C10.5488 4.15829 10.5488 3.84171 10.3536 3.64645L7.17157 0.464466C6.97631 0.269204 6.65973 0.269204 6.46447 0.464466C6.2692 0.659728 6.2692 0.976311 6.46447 1.17157L9.29289 4L6.46447 6.82843C6.2692 7.02369 6.2692 7.34027 6.46447 7.53553C6.65973 7.7308 6.97631 7.7308 7.17157 7.53553L10.3536 4.35355ZM0 4.5H10V3.5H0V4.5Z"
-                          fill="white"/>
-                </svg>
-                <span><?php the_title(); ?></span></p>
+<section class="single_blog">
+    <div class="container mg-100">
+<!--        --><?php //$thumbnail_url = get_the_post_thumbnail_url(get_the_ID(), 'full'); ?>
+<!--        <img class="w-100" src="--><?php //echo esc_url($thumbnail_url); ?><!--" alt="--><?php //the_title() ?><!--">-->
+        <h1 class="text-center"><?php the_title() ?></h1>
+        <div class="content__single">
+            <?php the_content() ?>
         </div>
     </div>
 </section>
-
-<div class="container container_xxl margin-100">
-<div class="title-service text-center">
-    <h1><?php the_title(); ?></h1>
-</div>
-<div class="service-content text-center">
-    <?php
-    the_content();
-    ?>
-</div>
-</div>
-
-<?php get_template_part('template-parts/contact'); ?>
-
 
 <?php get_footer(); ?>

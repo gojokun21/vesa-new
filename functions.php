@@ -19,7 +19,7 @@ if (!function_exists('Setup')) :
     function Setup()
     {
 
-        load_theme_textdomain('car-service', get_template_directory() . '/languages');
+        load_theme_textdomain('dentone', get_template_directory() . '/languages');
 
         add_theme_support('title-tag');
 
@@ -30,8 +30,8 @@ if (!function_exists('Setup')) :
         set_post_thumbnail_size(825, 510, true);
 
         register_nav_menus(array(
-            'primary-menu' => __('Primary Menu', 'car-service'),
-            'footer-menu' => __('Footer Menu', 'car-service'),
+            'primary-menu' => __('Primary Menu', 'dentone'),
+            'footer-menu' => __('Footer Menu', 'dentone'),
         ));
 
         add_theme_support('html5', array(
@@ -68,9 +68,9 @@ add_theme_support(
 function Widgets()
 {
     register_sidebar(array(
-        'name' => __('Widget Area', 'car-service'),
+        'name' => __('Widget Area', 'dentone'),
         'id' => 'sidebar-1',
-        'description' => __('Add widgets here to appear in your sidebar.', 'car-service'),
+        'description' => __('Add widgets here to appear in your sidebar.', 'dentone'),
         'before_widget' => '<aside id="%1$s" class="widget %2$s">',
         'after_widget' => '</aside>',
         'before_title' => '<h2 class="widget-title">',
@@ -88,23 +88,23 @@ function excerpt_page()
 
 function Install_Scripts()
 {
-    wp_enqueue_style('awesome', '//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
-    wp_enqueue_style('owl_carousel', get_template_directory_uri() . '/assets/css/owl.carousel.min.css');
     wp_enqueue_style('bootstrap', get_template_directory_uri() . '/assets/css/bootstrap.min.css');
-//    wp_enqueue_style('owl_carousel_css', 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css');
-
+    wp_enqueue_style('swiper-theme', get_template_directory_uri() . '/assets/css/swiper-bundle.min.css');
 
     wp_enqueue_style('style', get_stylesheet_uri());
+    wp_enqueue_style('responsive', get_template_directory_uri() . '/assets/css/responsive.css');
 
-    wp_enqueue_script('slick', '//cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js', array('jquery'), '', true);
-    wp_enqueue_script('owl', get_template_directory_uri() . '/assets/js/owl.carousel.min.js', array('jquery'), '', true);
-    wp_enqueue_script('jquery', get_template_directory_uri() . '/assets/js/jquery-3.7.1.min.js', array('jquery'), '', true);
+    wp_enqueue_script('jquery');
+    wp_enqueue_script('swiper-js', get_template_directory_uri() . '/assets/js/swiper-bundle.min.js', array('jquery'), '', true);
     wp_enqueue_script('bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.bundle.min.js', array('jquery'), '', true);
-    wp_enqueue_script('script', get_template_directory_uri() . '/assets/js/script.js', array('jquery'), '', true);
+    wp_enqueue_script('woo-filter', get_template_directory_uri() . '/assets/js/woo-filters.js', array('jquery'), '', true);
+    wp_enqueue_script('script', get_template_directory_uri() . '/assets/js/app.js', array('jquery'), '', true);
 }
 
 add_action('wp_enqueue_scripts', 'Install_Scripts');
 
+// WooCommerce: 4 products per row
+add_filter('loop_shop_columns', function() { return 4; });
 
 add_action('tgmpa_register', 'Required_Plugins');
 add_action('admin_menu', 'Remove_Unused_Pages');
@@ -163,91 +163,105 @@ function fix_svg()
 
 add_action('admin_head', 'fix_svg');
 
-function custom_post_type_services()
-{
-
-    $labels = array(
-        'name' => _x('Services', 'Post Type General Name', 'text_domain'),
-        'singular_name' => _x('Service', 'Post Type Singular Name', 'text_domain'),
-        'menu_name' => __('Services', 'text_domain'),
-        'name_admin_bar' => __('Service', 'text_domain'),
-        'archives' => __('Service Archives', 'text_domain'),
-        'attributes' => __('Service Attributes', 'text_domain'),
-        'parent_item_colon' => __('Parent Service:', 'text_domain'),
-        'all_items' => __('All Services', 'text_domain'),
-        'add_new_item' => __('Add New Service', 'text_domain'),
-        'add_new' => __('Add New', 'text_domain'),
-        'new_item' => __('New Service', 'text_domain'),
-        'edit_item' => __('Edit Service', 'text_domain'),
-        'update_item' => __('Update Service', 'text_domain'),
-        'view_item' => __('View Service', 'text_domain'),
-        'view_items' => __('View Services', 'text_domain'),
-        'search_items' => __('Search Service', 'text_domain'),
-        'not_found' => __('Not found', 'text_domain'),
-        'not_found_in_trash' => __('Not found in Trash', 'text_domain'),
-        'featured_image' => __('Featured Image', 'text_domain'),
-        'set_featured_image' => __('Set featured image', 'text_domain'),
-        'remove_featured_image' => __('Remove featured image', 'text_domain'),
-        'use_featured_image' => __('Use as featured image', 'text_domain'),
-        'insert_into_item' => __('Insert into service', 'text_domain'),
-        'uploaded_to_this_item' => __('Uploaded to this service', 'text_domain'),
-        'items_list' => __('Services list', 'text_domain'),
-        'items_list_navigation' => __('Services list navigation', 'text_domain'),
-        'filter_items_list' => __('Filter services list', 'text_domain'),
-    );
-    $args = array(
-        'label' => __('Service', 'text_domain'),
-        'description' => __('Post Type Description', 'text_domain'),
-        'labels' => $labels,
-        'supports' => array('title', 'editor', 'thumbnail', 'revisions', 'custom-fields',),
-        'taxonomies' => array('category'),
-        'hierarchical' => false,
-        'public' => true,
-        'show_ui' => true,
-        'show_in_menu' => true,
-        'menu_position' => 5,
-        'show_in_admin_bar' => true,
-        'show_in_nav_menus' => true,
-        'can_export' => true,
-        'has_archive' => true,
-        'exclude_from_search' => false,
-        'publicly_queryable' => true,
-        'capability_type' => 'post',
-        'show_in_rest' => true,
-    );
-    register_post_type('service', $args);
-
-}
-
-add_action('init', 'custom_post_type_services', 0);
-
 if (function_exists('acf_add_options_page')) {
 
     acf_add_options_page(array(
-        'page_title' => 'Reviews Settings',
-        'menu_title' => 'Reviews Settings',
-        'menu_slug' => 'theme-review-settings',
+        'page_title' => 'Common Settings',
+        'menu_title' => 'Common Settings',
+        'menu_slug' => 'common-settings',
         'capability' => 'edit_posts',
         'redirect' => false,
-        'icon_url'    => 'dashicons-admin-settings',
+        'icon_url' => 'dashicons-admin-settings',
     ));
+}
 
-    acf_add_options_page(array(
-        'page_title' => 'Footer Settings',
-        'menu_title' => 'Footer Settings',
-        'menu_slug' => 'theme-footer-settings',
-        'capability' => 'edit_posts',
-        'redirect' => false,
-        'icon_url'    => 'dashicons-admin-settings',
-    ));
+function register_my_menus()
+{
+    register_nav_menus(
+        array(
+            'top-menu' => __('Top Menu'), // Locația meniului
+        )
+    );
+}
 
-    acf_add_options_page(array(
-        'page_title' => 'Contact Settings',
-        'menu_title' => 'Contact Settings',
-        'menu_slug' => 'theme-contact-settings',
-        'capability' => 'edit_posts',
-        'redirect' => false,
-        'icon_url'    => 'dashicons-admin-settings',
-    ));
+add_action('init', 'register_my_menus');
 
+add_filter('wpcf7_autop_or_not', '__return_false');
+
+function na_remove_slug($post_link, $post, $leavename)
+{
+
+    // Apply to both 'services' and 'package' post types
+    if (!in_array($post->post_type, array('service')) || 'publish' != $post->post_status) {
+        return $post_link;
+    }
+
+    // Remove the custom post type slug
+    $post_link = str_replace('/' . $post->post_type . '/', '/', $post_link);
+
+    return $post_link;
+}
+
+add_filter('post_type_link', 'na_remove_slug', 10, 3);
+
+function na_parse_request($query)
+{
+
+    if (!$query->is_main_query() || 2 != count($query->query) || !isset($query->query['page'])) {
+        return;
+    }
+
+    if (!empty($query->query['name'])) {
+        // Add support for 'services', 'package', and other types in the query
+        $query->set('post_type', array('service', 'category-taxonomy', 'post'));
+    }
+}
+
+add_action('pre_get_posts', 'na_parse_request');
+
+add_action('wp_enqueue_scripts', 'enqueue_ajax_add_to_cart_script');
+function enqueue_ajax_add_to_cart_script()
+{
+    wp_enqueue_script('wc-add-to-cart');
+    wp_enqueue_script('wc-cart-fragments');
+}
+
+add_filter('woocommerce_add_to_cart_fragments', 'iconic_cart_count_fragments');
+
+function iconic_cart_count_fragments($fragments)
+{
+    ob_start(); ?>
+    <div class="count__cart"><?php echo WC()->cart->get_cart_contents_count(); ?></div>
+    <?php
+    $fragments['.count__cart'] = ob_get_clean();
+    return $fragments;
+}
+
+add_action('after_setup_theme', function () {
+    add_theme_support('woocommerce');
+});
+
+// Remove WooCommerce default sidebar
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
+// Disable WooCommerce default styles
+add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
+
+// Add second product image on hover in archive pages
+add_action( 'woocommerce_before_shop_loop_item_title', 'vesa_show_second_image', 11 );
+function vesa_show_second_image() {
+    global $product;
+    $gallery_ids = $product->get_gallery_image_ids();
+    if ( ! empty( $gallery_ids[0] ) ) {
+        $alt = get_post_meta( $gallery_ids[0], '_wp_attachment_image_alt', true );
+        echo wp_get_attachment_image(
+            $gallery_ids[0],
+            'woocommerce_thumbnail',
+            false,
+            array(
+                'class' => 'wvs-archive-product-image wvs-hover-image',
+                'alt'   => $alt,
+            )
+        );
+    }
 }
